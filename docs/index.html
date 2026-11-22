@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Dígito de verificación del NIT (DIAN) · calculadora y validador</title>
+  <meta name="description" content="Calcula el dígito de verificación de un NIT de Colombia con el método de la DIAN y revisa si un NIT está bien escrito. También como librería de JavaScript sin dependencias." />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0a0a0b" media="(prefers-color-scheme: dark)" />
+  <meta property="og:title" content="Dígito de verificación del NIT" />
+  <meta property="og:description" content="Calculadora y validador del NIT con el método de la DIAN." />
+  <link rel="icon" href="icono.svg" type="image/svg+xml" />
+  <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="barra">
+    <a class="marca" href="./"><img src="icono.svg" alt="" width="28" height="28" />nit-colombia</a>
+    <a class="enlace tenue" href="https://github.com/eliasgdev/nit-colombia" rel="noopener">GitHub</a>
+  </header>
+
+  <main>
+    <section class="portada">
+      <h1>Dígito de verificación del NIT</h1>
+      <p class="proximo tenue">Escribe el NIT con o sin el dígito final. Se calcula aquí mismo, en tu navegador: no se envía a ningún lado.</p>
+    </section>
+
+    <section class="seccion" aria-labelledby="tituloNit">
+      <h2 id="tituloNit" class="oculto">Calcular o revisar un NIT</h2>
+      <form class="frase" id="formNit">
+        <label for="nit">NIT</label>
+        <input type="text" id="nit" class="campo-largo" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="24" placeholder="900.373.913" aria-describedby="ayudaNit" />
+      </form>
+      <p class="nota tenue" id="ayudaNit">Ejemplos: <code>800197268</code> (sin dígito) o <code>800.197.268-4</code> (con dígito, separado por guion).</p>
+      <div class="resultado" id="resNit" aria-live="polite"></div>
+    </section>
+
+    <section class="seccion" aria-labelledby="tituloComo">
+      <h2 id="tituloComo">Cómo se calcula</h2>
+      <p class="parrafo">Es el método de la DIAN, módulo 11. Cada dígito del NIT, empezando por la derecha, se multiplica por 3, 7, 13, 17, 19, 23, 29, 37, 41, 43, 47, 53, 59, 67 y 71. Se suman los resultados y se divide por 11. Si el residuo es 0 o 1, ese es el dígito; si no, el dígito es 11 menos el residuo.</p>
+      <ol class="pasos" id="pasos"></ol>
+    </section>
+
+    <section class="seccion" aria-labelledby="tituloCodigo">
+      <h2 id="tituloCodigo">Úsalo en tu código</h2>
+      <p class="tenue">Librería de JavaScript sin dependencias, con tipos para TypeScript. Funciona en Node 18+ y en el navegador.</p>
+      <pre><code>npm install github:eliasgdev/nit-colombia</code></pre>
+      <pre><code>import { calcularDV, validarNIT, formatearNIT } from 'nit-colombia';
+
+calcularDV('800197268');          // 4
+validarNIT('800.197.268-4');      // true
+formatearNIT(800197268);          // '800.197.268-4'</code></pre>
+    </section>
+  </main>
+
+  <footer class="pie">MIT · <a href="https://github.com/eliasgdev/nit-colombia" rel="noopener">Código y documentación</a> · Hecho por <a href="https://avirexis.com/?utm_source=github-pages&amp;utm_medium=web&amp;utm_campaign=nit-colombia" rel="noopener">Avirexis</a></footer>
+</body>
+</html>
